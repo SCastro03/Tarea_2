@@ -1,0 +1,135 @@
+<html>
+<head>
+<title>main.cpp</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #b3ae60;}
+.s1 { color: #bcbec4;}
+.s2 { color: #6aab73;}
+.s3 { color: #cf8e6d;}
+.s4 { color: #bcbec4;}
+.s5 { color: #2aacb8;}
+</style>
+</head>
+<body bgcolor="#191a1c">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+main.cpp</font>
+</center></td></tr></table>
+<pre><span class="s0">#include </span><span class="s2">&quot;iostream&quot;</span>
+<span class="s0">#include </span><span class="s2">&lt;ctime&gt;</span>
+
+<span class="s0">#include </span><span class="s2">&quot;Avario.h&quot;</span>
+<span class="s0">#include </span><span class="s2">&quot;Persona.h&quot;</span>
+<span class="s0">#include </span><span class="s2">&quot;Estudiante.h&quot;</span>
+<span class="s0">#include </span><span class="s2">&quot;Dado.h&quot;</span>
+<span class="s0">#include </span><span class="s2">&quot;IOConsole.h&quot;</span>
+<span class="s0">#include </span><span class="s2">&quot;Jugador.h&quot;</span>
+<span class="s0">#include </span><span class="s2">&quot;CuentaBancaria.h&quot;</span>
+<span class="s0">#include </span><span class="s2">&quot;Producto.h&quot;</span>
+<span class="s0">#include </span><span class="s2">&quot;Avario.h&quot;</span>
+<span class="s3">using namespace </span><span class="s1">std</span><span class="s4">;</span>
+
+<span class="s3">int </span><span class="s1">main</span><span class="s4">() {</span>
+    <span class="s1">Persona P1</span><span class="s4">(</span><span class="s2">&quot;Maria&quot;</span><span class="s4">,</span><span class="s5">18</span><span class="s4">);</span>
+    <span class="s1">Persona P2</span><span class="s4">(</span><span class="s2">&quot;Juana&quot;</span><span class="s4">,</span><span class="s5">19</span><span class="s4">);</span>
+    <span class="s1">Persona P3</span><span class="s4">(</span><span class="s2">&quot;Sofia&quot;</span><span class="s4">,</span><span class="s5">20</span><span class="s4">);</span>
+    <span class="s1">Estudiante estudiante</span><span class="s4">[</span><span class="s5">5</span><span class="s4">];</span>
+    <span class="s1">estudiante</span><span class="s4">[</span><span class="s5">0</span><span class="s4">] = </span><span class="s1">Estudiante</span><span class="s4">(</span><span class="s2">&quot;Ana&quot;</span><span class="s4">, </span><span class="s5">90.5</span><span class="s4">);</span>
+    <span class="s1">estudiante</span><span class="s4">[</span><span class="s5">1</span><span class="s4">] = </span><span class="s1">Estudiante</span><span class="s4">(</span><span class="s2">&quot;Luis&quot;</span><span class="s4">, </span><span class="s5">85.0</span><span class="s4">);</span>
+    <span class="s1">estudiante</span><span class="s4">[</span><span class="s5">2</span><span class="s4">] = </span><span class="s1">Estudiante</span><span class="s4">(</span><span class="s2">&quot;Maria&quot;</span><span class="s4">, </span><span class="s5">92.3</span><span class="s4">);</span>
+    <span class="s1">estudiante</span><span class="s4">[</span><span class="s5">3</span><span class="s4">] = </span><span class="s1">Estudiante</span><span class="s4">(</span><span class="s2">&quot;Carlos&quot;</span><span class="s4">, </span><span class="s5">78.4</span><span class="s4">);</span>
+    <span class="s1">estudiante</span><span class="s4">[</span><span class="s5">4</span><span class="s4">] = </span><span class="s1">Estudiante</span><span class="s4">(</span><span class="s2">&quot;Sofia&quot;</span><span class="s4">, </span><span class="s5">88.0</span><span class="s4">);</span>
+    <span class="s1">Estudiante aux</span><span class="s4">;</span>
+    <span class="s1">Dado d1</span><span class="s4">, </span><span class="s1">d2</span><span class="s4">;</span>
+    <span class="s1">Jugador J1</span><span class="s4">(</span><span class="s2">&quot;Emmanuel&quot;</span><span class="s4">);</span>
+    <span class="s1">Jugador J2</span><span class="s4">(</span><span class="s2">&quot;Luis&quot;</span><span class="s4">);</span>
+    <span class="s1">J1</span><span class="s4">.</span><span class="s1">agregarPuntos</span><span class="s4">(</span><span class="s5">10</span><span class="s4">);</span>
+    <span class="s1">J2</span><span class="s4">.</span><span class="s1">agregarPuntos</span><span class="s4">(</span><span class="s5">20</span><span class="s4">);</span>
+    <span class="s1">CuentaBancaria C1</span><span class="s4">(</span><span class="s5">20000</span><span class="s4">);</span>
+    <span class="s1">Producto Productos</span><span class="s4">[</span><span class="s5">5</span><span class="s4">];</span>
+    <span class="s1">Productos</span><span class="s4">[</span><span class="s5">0</span><span class="s4">] = </span><span class="s1">Producto</span><span class="s4">(</span><span class="s2">&quot;Bistek&quot;</span><span class="s4">, </span><span class="s5">3000</span><span class="s4">);</span>
+    <span class="s1">Productos</span><span class="s4">[</span><span class="s5">1</span><span class="s4">] = </span><span class="s1">Producto</span><span class="s4">(</span><span class="s2">&quot;Arroz&quot;</span><span class="s4">,</span><span class="s5">900</span><span class="s4">);</span>
+    <span class="s1">Productos</span><span class="s4">[</span><span class="s5">2</span><span class="s4">] = </span><span class="s1">Producto</span><span class="s4">(</span><span class="s2">&quot;Salsa&quot;</span><span class="s4">,</span><span class="s5">700</span><span class="s4">);</span>
+    <span class="s1">Productos</span><span class="s4">[</span><span class="s5">3</span><span class="s4">] = </span><span class="s1">Producto</span><span class="s4">(</span><span class="s2">&quot;Galleta Maria&quot;</span><span class="s4">,</span><span class="s5">1300</span><span class="s4">);</span>
+    <span class="s1">Productos</span><span class="s4">[</span><span class="s5">4</span><span class="s4">] = </span><span class="s1">Producto</span><span class="s4">(</span><span class="s2">&quot;Fideos&quot;</span><span class="s4">,</span><span class="s5">950</span><span class="s4">);</span>
+    <span class="s1">Producto paux</span><span class="s4">;</span>
+    <span class="s1">Avario A</span><span class="s4">;</span>
+    <span class="s1">Avario</span><span class="s4">.</span><span class="s1">agregar</span><span class="s4">(</span><span class="s1">Ave</span><span class="s4">(</span><span class="s2">&quot;Loro&quot;</span><span class="s4">, </span><span class="s5">1.2</span><span class="s4">, </span><span class="s5">3</span><span class="s4">));</span>
+    <span class="s1">Avario</span><span class="s4">.</span><span class="s1">agregar</span><span class="s4">(</span><span class="s1">Ave</span><span class="s4">(</span><span class="s2">&quot;Águila&quot;</span><span class="s4">, </span><span class="s5">6.5</span><span class="s4">, </span><span class="s5">5</span><span class="s4">));</span>
+    <span class="s1">Avario</span><span class="s4">.</span><span class="s1">agregar</span><span class="s4">(</span><span class="s1">Ave</span><span class="s4">(</span><span class="s2">&quot;Paloma&quot;</span><span class="s4">, </span><span class="s5">0.8</span><span class="s4">, </span><span class="s5">2</span><span class="s4">));</span>
+    <span class="s1">Avario</span><span class="s4">.</span><span class="s1">agregar</span><span class="s4">(</span><span class="s1">Ave</span><span class="s4">(</span><span class="s2">&quot;Halcón&quot;</span><span class="s4">, </span><span class="s5">4.1</span><span class="s4">, </span><span class="s5">4</span><span class="s4">));</span>
+    <span class="s1">Avario</span><span class="s4">.</span><span class="s1">agregar</span><span class="s4">(</span><span class="s1">Ave</span><span class="s4">(</span><span class="s2">&quot;Colibrí&quot;</span><span class="s4">, </span><span class="s5">0.004</span><span class="s4">, </span><span class="s5">1</span><span class="s4">));</span>
+    <span class="s1">Avario</span><span class="s4">.</span><span class="s1">agregar</span><span class="s4">(</span><span class="s1">Ave</span><span class="s4">(</span><span class="s2">&quot;Flamenco&quot;</span><span class="s4">, </span><span class="s5">3.2</span><span class="s4">, </span><span class="s5">8</span><span class="s4">));</span>
+    <span class="s1">Avario</span><span class="s4">.</span><span class="s1">agregar</span><span class="s4">(</span><span class="s1">Ave</span><span class="s4">(</span><span class="s2">&quot;Pavo Real&quot;</span><span class="s4">, </span><span class="s5">4.6</span><span class="s4">, </span><span class="s5">6</span><span class="s4">));</span>
+
+    <span class="s1">srand</span><span class="s4">(</span><span class="s1">time</span><span class="s4">(</span><span class="s5">0</span><span class="s4">));</span>
+    <span class="s3">int </span><span class="s1">opc</span><span class="s4">=</span><span class="s5">0</span><span class="s4">;</span>
+     <span class="s3">do </span><span class="s4">{</span>
+        <span class="s1">cout </span><span class="s4">&lt;&lt; </span><span class="s2">&quot;</span><span class="s3">\n</span><span class="s2">--- MENU PRINCIPAL ---</span><span class="s3">\n</span><span class="s2">&quot;</span><span class="s4">;</span>
+        <span class="s1">cout </span><span class="s4">&lt;&lt; </span><span class="s2">&quot;1. Mostrar Personas</span><span class="s3">\n</span><span class="s2">&quot;</span><span class="s4">;</span>
+        <span class="s1">cout </span><span class="s4">&lt;&lt; </span><span class="s2">&quot;2. Mostrar promedio de Estudiantes</span><span class="s3">\n</span><span class="s2">&quot;</span><span class="s4">;</span>
+         <span class="s1">cout </span><span class="s4">&lt;&lt; </span><span class="s2">&quot;3. Mostrar dados</span><span class="s3">\n</span><span class="s2">&quot;</span><span class="s4">;</span>
+         <span class="s1">cout </span><span class="s4">&lt;&lt; </span><span class="s2">&quot;4. Mostrar aplicado a entrada/salida</span><span class="s3">\n</span><span class="s2">&quot;</span><span class="s4">;</span>
+         <span class="s1">cout </span><span class="s4">&lt;&lt; </span><span class="s2">&quot;5. Cuenta Bancaria</span><span class="s3">\n</span><span class="s2">&quot;</span><span class="s4">;</span>
+         <span class="s1">cout </span><span class="s4">&lt;&lt; </span><span class="s2">&quot;6. Producto y busqueda</span><span class="s3">\n</span><span class="s2">&quot;</span><span class="s4">;</span>
+        <span class="s1">cout </span><span class="s4">&lt;&lt; </span><span class="s2">&quot;0. Salir</span><span class="s3">\n</span><span class="s2">&quot;</span><span class="s4">;</span>
+        <span class="s1">cout </span><span class="s4">&lt;&lt; </span><span class="s2">&quot;Seleccione una opcion: &quot;</span><span class="s4">;</span>
+        <span class="s1">cin </span><span class="s4">&gt;&gt; </span><span class="s1">opc</span><span class="s4">;</span>
+
+        <span class="s3">switch </span><span class="s4">(</span><span class="s1">opc</span><span class="s4">) {</span>
+            <span class="s3">case </span><span class="s5">1</span><span class="s1">:</span>
+                <span class="s1">cout </span><span class="s4">&lt;&lt; </span><span class="s2">&quot;</span><span class="s3">\n</span><span class="s2">--- PERSONAS ---</span><span class="s3">\n</span><span class="s2">&quot;</span><span class="s4">;</span>
+                <span class="s1">cout </span><span class="s4">&lt;&lt; </span><span class="s1">P1</span><span class="s4">.</span><span class="s1">toString</span><span class="s4">() &lt;&lt; </span><span class="s1">endl</span><span class="s4">;</span>
+                <span class="s1">cout </span><span class="s4">&lt;&lt; </span><span class="s1">P2</span><span class="s4">.</span><span class="s1">toString</span><span class="s4">() &lt;&lt; </span><span class="s1">endl</span><span class="s4">;</span>
+                <span class="s1">cout </span><span class="s4">&lt;&lt; </span><span class="s1">P3</span><span class="s4">.</span><span class="s1">toString</span><span class="s4">() &lt;&lt; </span><span class="s1">endl</span><span class="s4">;</span>
+                <span class="s3">break</span><span class="s4">;</span>
+
+            <span class="s3">case </span><span class="s5">2</span><span class="s1">:</span>
+                <span class="s1">cout </span><span class="s4">&lt;&lt; </span><span class="s2">&quot;</span><span class="s3">\n</span><span class="s2">--- ESTUDIANTES ---</span><span class="s3">\n</span><span class="s2">&quot;</span><span class="s4">;</span>
+                <span class="s1">cout </span><span class="s4">&lt;&lt; </span><span class="s2">&quot;El promedio es de &quot;</span>
+                     <span class="s4">&lt;&lt; </span><span class="s1">aux</span><span class="s4">.</span><span class="s1">promedioGeneral</span><span class="s4">(</span><span class="s1">estudiante</span><span class="s4">, </span><span class="s5">5</span><span class="s4">)</span>
+                     <span class="s4">&lt;&lt; </span><span class="s1">endl</span><span class="s4">;</span>
+                <span class="s3">break</span><span class="s4">;</span>
+            <span class="s3">case </span><span class="s5">3</span><span class="s1">:</span>
+                <span class="s3">for </span><span class="s4">(</span><span class="s3">int </span><span class="s1">i </span><span class="s4">= </span><span class="s5">0</span><span class="s4">; </span><span class="s1">i </span><span class="s4">&lt; </span><span class="s5">5</span><span class="s4">; </span><span class="s1">i</span><span class="s4">++) {</span>
+                    <span class="s1">d1</span><span class="s4">.</span><span class="s1">lanzar</span><span class="s4">();</span>
+                    <span class="s1">d2</span><span class="s4">.</span><span class="s1">lanzar</span><span class="s4">();</span>
+                    <span class="s1">cout </span><span class="s4">&lt;&lt; </span><span class="s2">&quot;Lanzamiento &quot; </span><span class="s4">&lt;&lt; </span><span class="s1">i </span><span class="s4">+ </span><span class="s5">1 </span><span class="s4">&lt;&lt; </span><span class="s1">endl</span><span class="s4">;</span>
+                    <span class="s1">cout </span><span class="s4">&lt;&lt; </span><span class="s1">d1</span><span class="s4">.</span><span class="s1">toString</span><span class="s4">() &lt;&lt; </span><span class="s1">endl</span><span class="s4">;</span>
+                    <span class="s1">cout </span><span class="s4">&lt;&lt; </span><span class="s1">d2</span><span class="s4">.</span><span class="s1">toString</span><span class="s4">() &lt;&lt; </span><span class="s1">endl</span><span class="s4">;</span>
+                    <span class="s1">cout </span><span class="s4">&lt;&lt; </span><span class="s2">&quot;--------------------&quot; </span><span class="s4">&lt;&lt; </span><span class="s1">endl</span><span class="s4">;</span>
+                <span class="s4">}</span>
+                <span class="s3">break</span><span class="s4">;</span>
+            <span class="s3">case </span><span class="s5">4</span><span class="s1">:</span>
+            <span class="s1">IOConsole::mostrarMensaje</span><span class="s4">(</span><span class="s1">J1</span><span class="s4">.</span><span class="s1">toString</span><span class="s4">());</span>
+            <span class="s1">IOConsole::mostrarMensaje</span><span class="s4">(</span><span class="s1">J2</span><span class="s4">.</span><span class="s1">toString</span><span class="s4">());</span>
+                <span class="s3">break</span><span class="s4">;</span>
+            <span class="s3">case </span><span class="s5">5</span><span class="s1">:</span>
+                <span class="s1">IOConsole::mostrarMensaje</span><span class="s4">(</span><span class="s2">&quot;Depositando&quot;</span><span class="s4">);</span>
+                <span class="s1">C1</span><span class="s4">.</span><span class="s1">depositar</span><span class="s4">(</span><span class="s5">4000</span><span class="s4">);</span>
+                <span class="s1">IOConsole::mostrarMensaje</span><span class="s4">(</span><span class="s2">&quot;Retirando&quot;</span><span class="s4">);</span>
+                <span class="s1">C1</span><span class="s4">.</span><span class="s1">retirar</span><span class="s4">(</span><span class="s5">9000</span><span class="s4">);</span>
+                <span class="s1">IOConsole::mostrarMensaje</span><span class="s4">(</span><span class="s2">&quot;Consultando&quot;</span><span class="s4">);</span>
+                <span class="s1">cout </span><span class="s4">&lt;&lt; </span><span class="s2">&quot;El saldo es de &quot; </span><span class="s4">&lt;&lt; </span><span class="s1">C1</span><span class="s4">.</span><span class="s1">consultarSaldo</span><span class="s4">() &lt;&lt; </span><span class="s1">endl</span><span class="s4">;</span>
+                <span class="s3">break</span><span class="s4">;</span>
+            <span class="s3">case </span><span class="s5">6</span><span class="s1">:</span>
+                <span class="s1">IOConsole::mostrarMensaje</span><span class="s4">(</span><span class="s2">&quot;El producto mas caro es el&quot;</span><span class="s4">);</span>
+                <span class="s1">paux</span><span class="s4">= </span><span class="s1">paux</span><span class="s4">.</span><span class="s1">productoMasCaro</span><span class="s4">(</span><span class="s1">Productos</span><span class="s4">);</span>
+                <span class="s1">cout </span><span class="s4">&lt;&lt; </span><span class="s1">paux</span><span class="s4">.</span><span class="s1">getNombre</span><span class="s4">() &lt;&lt; </span><span class="s1">endl</span><span class="s4">;</span>
+                <span class="s1">cout </span><span class="s4">&lt;&lt; </span><span class="s1">paux</span><span class="s4">.</span><span class="s1">getPrecio</span><span class="s4">() &lt;&lt; </span><span class="s1">endl</span><span class="s4">;</span>
+                <span class="s3">break</span><span class="s4">;</span>
+            <span class="s3">case </span><span class="s5">0</span><span class="s1">:</span>
+                <span class="s1">cout </span><span class="s4">&lt;&lt; </span><span class="s2">&quot;Saliendo del programa...</span><span class="s3">\n</span><span class="s2">&quot;</span><span class="s4">;</span>
+                <span class="s3">break</span><span class="s4">;</span>
+
+            <span class="s3">default</span><span class="s1">:</span>
+                <span class="s1">cout </span><span class="s4">&lt;&lt; </span><span class="s2">&quot;Opcion invalida.</span><span class="s3">\n</span><span class="s2">&quot;</span><span class="s4">;</span>
+        <span class="s4">}</span>
+
+    <span class="s4">} </span><span class="s3">while </span><span class="s4">(</span><span class="s1">opc </span><span class="s4">!= </span><span class="s5">0</span><span class="s4">);</span>
+    <span class="s3">return </span><span class="s5">0</span><span class="s4">;</span>
+<span class="s4">}</span></pre>
+</body>
+</html>

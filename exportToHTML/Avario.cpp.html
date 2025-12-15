@@ -1,0 +1,64 @@
+<html>
+<head>
+<title>Avario.cpp</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #7a7e85;}
+.s1 { color: #bcbec4;}
+.s2 { color: #b3ae60;}
+.s3 { color: #6aab73;}
+.s4 { color: #cf8e6d;}
+.s5 { color: #bcbec4;}
+.s6 { color: #2aacb8;}
+</style>
+</head>
+<body bgcolor="#191a1c">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+Avario.cpp</font>
+</center></td></tr></table>
+<pre><span class="s0">//</span>
+<span class="s0">// Created by sa3ca on 14/12/2025.</span>
+<span class="s0">//</span>
+
+<span class="s2">#include </span><span class="s3">&quot;Avario.h&quot;</span>
+<span class="s2">#include </span><span class="s3">&quot;Ave.h&quot;</span>
+<span class="s2">#include </span><span class="s3">&quot;iostream&quot;</span>
+<span class="s2">#include </span><span class="s3">&quot;sstream&quot;</span>
+<span class="s4">using namespace </span><span class="s1">std</span><span class="s5">;</span>
+
+<span class="s1">Avario::Avario</span><span class="s5">() {</span>
+    <span class="s1">cantidad </span><span class="s5">= </span><span class="s6">0</span><span class="s5">;</span>
+<span class="s5">}</span>
+
+<span class="s4">void </span><span class="s1">Avario::agregar</span><span class="s5">(</span><span class="s4">const </span><span class="s1">Ave </span><span class="s5">&amp;</span><span class="s1">ave</span><span class="s5">) {</span>
+    <span class="s4">if </span><span class="s5">(</span><span class="s1">cantidad </span><span class="s5">&lt; </span><span class="s6">10</span><span class="s5">) {</span>
+        <span class="s1">v</span><span class="s5">[</span><span class="s1">cantidad</span><span class="s5">] = </span><span class="s1">ave</span><span class="s5">;</span>
+        <span class="s1">cantidad</span><span class="s5">++;</span>
+    <span class="s5">}</span>
+<span class="s5">}</span>
+
+<span class="s1">Ave Avario::aveMasPesada</span><span class="s5">() </span><span class="s4">const </span><span class="s5">{</span>
+    <span class="s1">Ave grande </span><span class="s5">= </span><span class="s1">v</span><span class="s5">[</span><span class="s6">0</span><span class="s5">];</span>
+    <span class="s4">for </span><span class="s5">(</span><span class="s4">int </span><span class="s1">i </span><span class="s5">= </span><span class="s6">1</span><span class="s5">; </span><span class="s1">i </span><span class="s5">&lt; </span><span class="s1">cantidad</span><span class="s5">; </span><span class="s1">i</span><span class="s5">++) {</span>
+        <span class="s4">if </span><span class="s5">(</span><span class="s1">v</span><span class="s5">[</span><span class="s1">i</span><span class="s5">].</span><span class="s1">esMasPesadaQue</span><span class="s5">(</span><span class="s1">grande</span><span class="s5">)) {</span>
+            <span class="s1">grande </span><span class="s5">= </span><span class="s1">v</span><span class="s5">[</span><span class="s1">i</span><span class="s5">];</span>
+        <span class="s5">}</span>
+    <span class="s5">}</span>
+    <span class="s4">return </span><span class="s1">grande</span><span class="s5">;</span>
+<span class="s5">}</span>
+
+<span class="s1">string Avario::resumen</span><span class="s5">() </span><span class="s4">const </span><span class="s5">{</span>
+    <span class="s1">stringstream s</span><span class="s5">;</span>
+    <span class="s1">s </span><span class="s5">&lt;&lt; </span><span class="s3">&quot;Aves en el aviario&quot; </span><span class="s5">&lt;&lt; </span><span class="s1">endl</span><span class="s5">;</span>
+    <span class="s4">for </span><span class="s5">(</span><span class="s4">int </span><span class="s1">i </span><span class="s5">= </span><span class="s6">0</span><span class="s5">; </span><span class="s1">i </span><span class="s5">&lt; </span><span class="s1">cantidad</span><span class="s5">; </span><span class="s1">i</span><span class="s5">++) {</span>
+        <span class="s1">s </span><span class="s5">&lt;&lt; </span><span class="s1">v</span><span class="s5">[</span><span class="s1">i</span><span class="s5">].</span><span class="s1">toString</span><span class="s5">() &lt;&lt; </span><span class="s1">endl</span><span class="s5">;</span>
+    <span class="s5">}</span>
+    <span class="s1">s </span><span class="s5">&lt;&lt; </span><span class="s3">&quot;La ave mas pesada es&quot; </span><span class="s5">&lt;&lt; </span><span class="s1">endl</span><span class="s5">;</span>
+    <span class="s1">s </span><span class="s5">&lt;&lt; </span><span class="s1">aveMasPesada</span><span class="s5">().</span><span class="s1">toString</span><span class="s5">() &lt;&lt; </span><span class="s1">endl</span><span class="s5">;</span>
+    <span class="s4">return </span><span class="s1">s</span><span class="s5">.</span><span class="s1">str</span><span class="s5">();</span>
+<span class="s5">}</span>
+</pre>
+</body>
+</html>
